@@ -100,6 +100,8 @@ import cz.glubo.adventofcode.y2025.day1.y2025day1part1
 import cz.glubo.adventofcode.y2025.day1.y2025day1part2
 import cz.glubo.adventofcode.y2025.day10.y2025day10part1
 import cz.glubo.adventofcode.y2025.day10.y2025day10part2
+import cz.glubo.adventofcode.y2025.day11.y2025day11part1
+import cz.glubo.adventofcode.y2025.day11.y2025day11part2
 import cz.glubo.adventofcode.y2025.day2.y2025day2part1
 import cz.glubo.adventofcode.y2025.day2.y2025day2part2
 import cz.glubo.adventofcode.y2025.day3.y2025day3part1
@@ -115,7 +117,7 @@ import cz.glubo.adventofcode.y2025.day7.y2025day7part2
 import cz.glubo.adventofcode.y2025.day8.y2025day8part1
 import cz.glubo.adventofcode.y2025.day8.y2025day8part2
 import io.klogging.Level
-import io.klogging.config.ANSI_CONSOLE
+import io.klogging.config.ANSI_INFO
 import io.klogging.config.loggingConfiguration
 import io.klogging.noCoLogger
 import kotlinx.coroutines.flow.Flow
@@ -208,7 +210,7 @@ class MyHelpCommand : Callable<Int> {
 fun main(args: Array<String>) {
     val verbose = args.any { it in listOf("-v", "--verbose") }
     loggingConfiguration {
-        ANSI_CONSOLE()
+        ANSI_INFO()
         minDirectLogLevel(Level.DEBUG)
         logging {
             if (verbose) {
@@ -331,6 +333,8 @@ fun main(args: Array<String>) {
             "2025day8p2" to InputToLongCommand { y2025day8part2(it) },
             "2025day10p1" to InputToLongCommand { y2025day10part1(it) },
             "2025day10p2" to InputToLongCommand { y2025day10part2(it) },
+            "2025day11p1" to InputToLongCommand { y2025day11part1(it) },
+            "2025day11p2" to InputToLongCommand { y2025day11part2(it) },
             "2024day25p1" to InputToLongCommand { y2024day25part1(it) },
             "2024day25p2" to InputToLongCommand { y2024day25part2(it) },
         )
