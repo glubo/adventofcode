@@ -118,6 +118,8 @@ import cz.glubo.adventofcode.y2025.day8.y2025day8part1
 import cz.glubo.adventofcode.y2025.day8.y2025day8part2
 import cz.glubo.adventofcode.y2026.day1.y2026day1part1
 import cz.glubo.adventofcode.y2026.day1.y2026day1part2
+import cz.glubo.adventofcode.y2026.day2.y2026day2part1
+import cz.glubo.adventofcode.y2026.day2.y2026day2part2
 import io.klogging.Level
 import io.klogging.config.ANSI_INFO
 import io.klogging.config.loggingConfiguration
@@ -339,6 +341,8 @@ fun main(args: Array<String>) {
             "2025day11p2" to InputToLongCommand { y2025day11part2(it) },
             "2026day1p1" to InputToLongCommand { y2026day1part1(it) },
             "2026day1p2" to InputToLongCommand { y2026day1part2(it) },
+            "2026day2p1" to InputToLongCommand { y2026day2part1(it) },
+            "2026day2p2" to InputToLongCommand { y2026day2part2(it) },
         )
 
     val cmd = CommandLine(MyHelpCommand())
