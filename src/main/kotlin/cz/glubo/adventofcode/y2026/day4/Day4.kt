@@ -13,58 +13,6 @@ suspend fun y2026day4part1(input: Input): Long {
     }
 }
 
-enum class Color(
-    val char: Char,
-) {
-    red('r'),
-    orange('o'),
-    yellow('y'),
-    green('g'),
-    blue('b'),
-    violet('v'),
-}
-
-fun shortestInstructions(line: String): Long {
-    val length = line.length
-    val givenList =
-        line.mapIndexedNotNull { index, ch ->
-            val color =
-                Color.entries.firstOrNull {
-                    it.char == ch
-                }
-            when {
-                ch == '?' -> null
-                color != null -> Pair(index, color)
-                else -> error("Unexpected char $ch")
-            }
-        }
-
-    (1..length).forEach { solutionLength ->
-        val solution = mutableMapOf<Int, Color>()
-        val exists =
-            givenList.none { given ->
-                val currentPosition = given.first % solutionLength
-                when {
-                    solution[currentPosition] == null -> {
-                        solution[currentPosition] = given.second
-                    }
-
-                    solution[currentPosition] != given.second -> {
-                        return@none true
-                    }
-
-                    else -> {}
-                }
-                false
-            }
-        if (exists) {
-            return solutionLength.toLong()
-        }
-    }
-
-    error("solution not found")
-}
-
 suspend fun y2026day4part2(input: Input): Long {
     logger.info("year 2026 day 4 part 2")
     return input
@@ -74,4 +22,66 @@ suspend fun y2026day4part2(input: Input): Long {
         }.let { line ->
             shortestInstructions(line)
         }
+}
+
+enum class Color(
+    val char: Char,
+) {
+    RED('r'),
+    ORANGE('o'),
+    YELLOW('y'),
+    GREEN('g'),
+    BLUE('b'),
+    VIOLET('v'),
+}
+
+data class ColorPosition(
+    val index: Int,
+    val color: Color,
+)
+
+fun shortestInstructions(line: String): Long {
+    val length = line.length
+    val positions = parsePositions(line)
+
+    (1..length).forEach { solutionLength ->
+        if (doesSolutionExist(positions, solutionLength)) {
+            return solutionLength.toLong()
+        }
+    }
+
+    error("solution not found")
+}
+
+private fun parsePositions(line: String): List<ColorPosition> =
+    line.mapIndexedNotNull { index, ch ->
+        val color =
+            Color.entries.firstOrNull {
+                it.char == ch
+            }
+        when {
+            ch == '?' -> null
+            color != null -> ColorPosition(index, color)
+            else -> error("Unexpected char $ch")
+        }
+    }
+
+private fun doesSolutionExist(
+    positions: List<ColorPosition>,
+    solutionLength: Int,
+): Boolean {
+    val foundColors = mutableMapOf<Int, Color>()
+    positions.forEach { pos ->
+        val currentPosition = pos.index % solutionLength
+        when {
+            foundColors[currentPosition] == null -> {
+                foundColors[currentPosition] = pos.color
+            }
+
+            foundColors[currentPosition] != pos.color -> {
+                return false
+            }
+        }
+    }
+    return true
 }
